@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your 90 day plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a straight talking builder's proposal, plain short sentences (reader's second language is not English)
+   IDEA: a site board and a job diary: quotes pinned up, visits booked in
+   PICTURE: phone showing a homeowner booked by text, then a pipeline board and example jobs to swipe through
+   COLOUR and TYPE: white throughout, EGM navy ink, one blue, cyan detail; Archivo titles, Inter body
+   LAYOUT: mobile first single column; wider screens get two and four column grids */
+:root{color-scheme:light;--bg:#fff;--soft:#f4f7fc;--ink:#0c1630;--mute:#51607d;--line:#e3e9f3;--navy:#0a1a3f;--blue:#1f5fff;--cyan:#0891b2;--ok:#0f9960;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em;color:var(--navy)}
+h1{font-size:clamp(30px,5.2vw,52px);font-weight:800}h2{font-size:clamp(25px,3.6vw,40px);font-weight:800}h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding:clamp(34px,5vw,76px) max(5vw,18px)}.in{max-width:1140px;margin:0 auto}
+.soft{background:var(--soft)}.dark{background:#fff}
+.kick{font-weight:700;color:var(--blue);margin:0 0 8px;font-size:14px}
+.lead{font-size:18px;color:var(--mute)}
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px max(5vw,18px);background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:15px}
+.nav b{font-family:Archivo;font-size:17px;color:var(--navy)}.nav b i{font-style:normal;color:var(--blue)}
+.nav .links{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.nav a{color:var(--mute);text-decoration:none}.nav a:last-child{background:var(--blue);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,60px);align-items:center}
+.pill{display:inline-block;background:#eaf1ff;color:var(--blue);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:16px}
+.hero p{font-size:18px;color:var(--mute)}
+.big{font-size:clamp(18px,2.2vw,22px);color:var(--navy)!important;font-weight:700;border-left:4px solid var(--blue);padding:4px 0 4px 14px;margin:20px 0;background:linear-gradient(90deg,#eef4ff,#fff 80%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-weight:700;padding:13px 22px;border-radius:10px;text-decoration:none;min-height:48px;box-shadow:0 6px 18px #1f5fff33}
+.btn.alt{background:#fff;color:var(--blue);border:1.5px solid #c7d6fb;box-shadow:none;margin-left:8px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px;font-size:14px;color:var(--mute)}
+.facts div{background:var(--soft);border-radius:12px;padding:10px 12px}.facts b{color:var(--navy);display:block;font-size:18px;font-family:Archivo}
+.phone{width:min(320px,100%);margin:0 auto;background:#0d1a36;border:9px solid #050b1c;border-radius:36px;box-shadow:0 24px 50px #0a1a3f40;padding:14px 11px 16px;font-size:14px}
+.phone .top{text-align:center;color:#9fb3dc;font-size:12px;margin-bottom:8px}
+.msg{border-radius:16px;padding:9px 12px;margin:7px 0;max-width:86%;line-height:1.4}
+.msg.in{background:#1d2b4d;color:#e6eeff}.msg.out{background:var(--blue);color:#fff;margin-left:auto}
+.msg small{display:block;opacity:.75;font-size:11px;margin-top:3px}
+.booked{background:#0f3b2c;border:1px solid #1fae73;color:#c7f5df;border-radius:12px;padding:10px 12px;margin-top:10px}.booked b{color:#fff}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px #0a1a3f0a}
+label{font-weight:600;display:block;margin-bottom:6px}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+.val{font-family:Archivo;font-size:clamp(28px,4vw,42px);font-weight:800;color:var(--blue);white-space:nowrap}
+.rows{display:grid;gap:10px;margin-top:6px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;border-bottom:1px solid var(--line);padding-bottom:9px}.row span{color:var(--mute)}.row b{text-align:right}
+.meter{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;margin:14px 0 4px;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#22d3ee);border-radius:99px;transition:width .4s}
+.payback{font-size:18px;margin-top:14px}.payback b{color:var(--ok)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s;margin-top:24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:10px}
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.steps.four{grid-template-columns:minmax(0,1fr)}}
+.step p{font-size:15px;color:var(--mute);margin:0}.step h3{margin-bottom:4px}
+.who{display:inline-block;font-size:12.5px;font-weight:700;color:var(--cyan);margin-bottom:4px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 16px 40px #0a1a3f14;margin-top:22px}
+.appbar{background:#eef4ff;color:var(--navy);padding:10px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;border-bottom:1px solid var(--line)}.appbar span{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px}
+.stat{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--mute)}.stat b{display:block;font-size:21px;color:var(--navy);font-family:Archivo;white-space:nowrap}.stat.w b{color:var(--ok)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 14px 14px}
+.col h4{margin:0 0 8px;font-size:13px;background:var(--soft);border-top:3px solid var(--blue);border-radius:6px;padding:8px 10px}.col h4 small{display:block;color:var(--mute);font-weight:400}
+.col.won h4{border-top-color:var(--ok)}
+.c{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:14px}.c small{display:block;color:var(--mute);font-size:12.5px}.c .v{float:right;font-weight:700}
+.week{display:grid;grid-template-columns:52px repeat(6,minmax(0,1fr));gap:4px;padding:0 14px 16px;font-size:12px}
+.week div{padding:5px 4px;border-radius:5px}.week .h{font-weight:700;text-align:center}.week .t{color:var(--mute)}.week .e{background:#eaf1ff;border-left:3px solid var(--blue)}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.job b{font-size:17px}.job .amt{float:right;font-family:Archivo;font-weight:800;color:var(--blue);white-space:nowrap;margin-left:8px}.job small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.tag{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;background:#eaf1ff;color:var(--blue)}.tag.g{background:#dcf5ea;color:var(--ok)}
+.swipe{display:none;font-size:13px;color:var(--mute);margin:8px 0 0}
+.sample{font-size:13px;color:var(--mute);margin-top:10px}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--soft);color:var(--navy);font-family:Archivo;font-weight:700}
+thead th.us{background:var(--blue);color:#fff}td.us{background:#f1f6ff;font-weight:600}
+.cc{display:none}
+.y{color:var(--ok);font-weight:700}.n{color:#d14343;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
+ul.ticks{list-style:none;padding:0;margin:0}ul.ticks li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--line)}
+ul.ticks li::before{content:"";position:absolute;left:0;top:13px;width:18px;height:18px;border-radius:50%;background:var(--ok);box-shadow:inset 0 0 0 5px #d9f5e8}
+ul.ticks.you li::before{background:var(--blue);box-shadow:inset 0 0 0 5px #dce7ff}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.price .panel b{display:block;font-family:Archivo;font-size:clamp(26px,3vw,34px);white-space:nowrap;color:var(--navy)}
+.cost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600;font-size:17px;min-height:32px}
+details p{margin:10px 0 0;color:var(--mute)}
+footer.band{background:var(--soft);border-top:1px solid var(--line)}
+.foot{font-size:14px;color:var(--mute)}
+a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #22d3ee;outline-offset:3px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero,.calc,.two,.price,.cost{grid-template-columns:minmax(0,1fr)}.hero>div:last-child{order:2}}
+@media(max-width:640px){
+ body{font-size:16px}.band{padding:30px 18px}
+ .nav{padding:10px 16px}.nav b{font-size:15px}.nav .links a:not(:last-child){display:none}
+ h1{font-size:30px}h2{font-size:25px}.lead,.hero p{font-size:16.5px}
+ .btn{display:flex;width:100%}.btn.alt{margin:10px 0 0}
+ .facts{gap:8px;font-size:12.5px}.facts div{padding:8px 9px}.facts b{font-size:15px}
+ .phone{width:min(290px,100%);font-size:13px}
+ .panel{padding:16px}.steps{grid-template-columns:minmax(0,1fr);gap:10px}
+ .step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 12px;padding:14px}.step::before{grid-row:span 3;margin:0}
+ .board,.jobs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+ .board>.col{flex:0 0 80%;scroll-snap-align:start}.jobs>.job{flex:0 0 82%;scroll-snap-align:start}
+ .stats{padding:12px}.stat b{font-size:19px}.week{display:none}.swipe{display:block}
+ table{display:none}.cc{display:grid;gap:10px;margin-top:18px}
+ .cc>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.cc b{display:block;margin-bottom:8px;color:var(--navy)}
+ .cc p{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px;margin:0;padding:6px 0;border-top:1px solid var(--line);font-size:14.5px}.cc p span:first-child{color:var(--mute)}.cc p.us{background:#f1f6ff;margin:4px -8px 0;padding:8px;border-radius:8px;border:0;font-weight:600}
+ .price .panel b{font-size:28px}.payback{font-size:17px}summary{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter i{transition:none}}
+</style></head><body>
+
+<nav class="nav"><b>Expert Growth <i>Marketing</i></b>
+<div class="links"><a href="#guarantee">The £250k</a><a href="#how">How it works</a><a href="#pipeline">Your pipeline</a><a href="#compare">Why it's better</a><a href="#start">Price</a></div></nav>
+
+<header class="band dark"><div class="in hero">
+<div>
+<span class="pill">Prepared for Juodis · full renovations</span>
+<h1>Homeowners with real renovation jobs, booked into your diary.</h1>
+<p>We find homeowners in your area who want a renovation. We text them in under a minute. We book them in for a quote visit with you. You only turn up, quote and win the job.</p>
+<p class="big">£250,000 of quotes from 10 or more homeowners in 90 days. If we miss it, we keep working for free until we get there.</p>
+<a class="btn" href="#start">See how to start</a><a class="btn alt" href="#guarantee">How the £250k works</a>
+<div class="facts"><div><b>Only you</b>no shared leads</div><div><b>Under 1 min</b>first text to each homeowner</div><div><b>90 days</b>written guarantee</div></div>
+</div>
+<div>
+<div class="phone" role="img" aria-label="Example text conversation: a homeowner asks about a loft and is booked for a quote visit">
+<div class="top">Text message · Example Builders Ltd</div>
+<div class="msg out">Hi Sarah, it's Example Builders. Thanks for asking about your loft conversion. When is best for us to come and see it and give you a price?<small>Sent 40 seconds after her form</small></div>
+<div class="msg in">Hi, any evening this week after 5 is fine</div>
+<div class="msg out">Perfect. Is Wednesday at 6pm OK?</div>
+<div class="msg in">Yes great 👍</div>
+<div class="booked"><b>Quote visit booked</b><br>Wed 6:00pm · Loft conversion<br>Budget £40k to £50k · Start in 3 months<br>Added to your diary. Reminder texts sent.</div>
+</div>
+<p class="note" style="text-align:center">Example. This is what each homeowner gets, automatically.</p>
+</div>
+</div></header>
+
+<section class="band" id="guarantee"><div class="in">
+<p class="kick">The £250k, explained simply</p>
+<h2>What "£250,000 of quotes" means</h2>
+<p class="lead">It is not a lead count. It is the money on the quotes you send to real homeowners.</p>
+<div class="two" style="margin-top:14px">
+<div><p>Every homeowner who comes from our ads goes onto your pipeline. You visit them, you price the job, and you put the quote amount into the app on your phone. It takes ten seconds.</p>
+<p>We add those quotes up. In 90 days the total must be <b>£250,000 or more</b>, sent to <b>at least 10 different homeowners</b>. Both must be true.</p></div>
+<div><p>Why £250k? Your jobs are £30,000 to £50,000. Ten homeowners on jobs that size is already £300,000 to £500,000 of quotes. So £250k is a number we are confident we can beat, and we put it in writing.</p>
+<p>You quote. You win the job. We cannot promise you win every quote, because price and your work decide that. But we promise the homeowners are there.</p></div>
+</div>
+
+<div class="calc" style="margin-top:28px">
+<div class="panel">
+<label for="avg">Your average job</label>
+<div class="val" id="avgv">£40,000</div>
+<input type="range" id="avg" min="15000" max="80000" step="5000" value="40000">
+<label for="won" style="margin-top:14px">How many jobs you win in 90 days</label>
+<div class="val" id="wonv">2 jobs</div>
+<input type="range" id="won" min="1" max="5" step="1" value="2">
+</div>
+<div class="panel">
+<div class="rows">
+<div class="row"><span>10 homeowners on your average job</span><b id="r1">£400,000 of quotes</b></div>
+<div class="row"><span>Guarantee for you</span><b id="r2">£250,000 from 10+ homeowners</b></div>
+<div class="row"><span>What you pay in 90 days (fee + ads)</span><b id="r3">£5,700</b></div>
+<div class="row"><span>Work won (turnover)</span><b id="r4">£80,000</b></div>
+</div>
+<div class="meter"><i id="bar" style="width:100%"></i></div>
+<p class="note" id="barl">Ten average quotes go past the £250k line.</p>
+<p class="payback" id="pay">Win 2 jobs and you get back <b>14 times</b> what you spend.</p>
+<p class="note">Move the sliders. Turnover, not profit. Your spend = £1,000 a month to us plus about £900 a month on ads, for 3 months.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<p class="kick">Or we work for free</p>
+<h2>If we miss it, you stop paying us. We keep working.</h2>
+<p class="lead">If you get to day 90 and the quotes are under £250k, we do not take another penny from you. We keep running your ads and booking your visits, free, for up to 60 more days until the number is hit. You only keep paying Facebook for the ads.</p>
+<div class="two">
+<div class="panel"><h3>What we do</h3><ul class="ticks">
+<li>Make the video ads and write the words</li><li>Run the ads on Facebook and Instagram, only in your areas</li><li>Text every homeowner in under a minute, day and night</li><li>Book the visit into your diary and send reminders</li><li>Weekly report every Monday: leads, visits, £ quoted</li><li>Test new ads to bring in better homeowners</li></ul></div>
+<div class="panel"><h3>What you do (the fair part)</h3><ul class="ticks you">
+<li>Call new homeowners within 2 hours (8am to 6pm, Mon to Sat)</li><li>Go to every visit, or move it 24 hours before</li><li>Send the quote within 5 working days</li><li>Put the quote amount in the app within 2 days</li><li>Keep the ad budget at £900 a month or more</li><li>Pay on time and stay the full 90 days</li></ul></div>
+</div>
+<p class="note" style="margin-top:14px">It is all in the contract you sign. A one off slip that you fix does not cancel the guarantee. We tell you in writing within 7 days if something is missed, so you can put it right.</p>
+</div></section>
+
+<section class="band" id="how"><div class="in">
+<p class="kick">How it works</p>
+<h2>The homeowner comes to you. Not the other way round.</h2>
+<p class="lead">No cold calls. No paying for leads that 5 other builders also get. Homeowners who saw your ad and asked you for a price.</p>
+<div class="steps">
+<div class="step"><span class="who">Us</span><h3>Your ads go live</h3><p>Video ads showing your work, only in the towns you choose, only for jobs over your minimum.</p></div>
+<div class="step"><span class="who">Homeowner</span><h3>They ask for a price</h3><p>A short form on Facebook: what job, what budget, when they want to start. Small jobs are filtered out.</p></div>
+<div class="step"><span class="who">Us, in 1 minute</span><h3>Instant text</h3><p>They get a text from your business straight away, while they are still thinking about it. Speed wins jobs.</p></div>
+<div class="step"><span class="who">Us</span><h3>Visit in your diary</h3><p>They pick a time that you are free. You get their name, job, budget and address on your phone.</p></div>
+<div class="step"><span class="who">You</span><h3>You visit and quote</h3><p>Reminders go out so they are home. You price the job and tap the quote amount into the app.</p></div>
+</div>
+</div></section>
+
+<section class="band soft" id="pipeline"><div class="in">
+<p class="kick">Your pipeline</p>
+<h2>Every homeowner, every visit, every £ quoted. On one screen.</h2>
+<p class="lead">This is the app you get on your phone and computer. You see who is new, who is booked, what you quoted and what you won. Nothing gets lost in WhatsApp.</p>
+<div class="app">
+<div class="appbar"><b>Example Builders Ltd · Opportunities</b><span>Example after 90 days</span></div>
+<div class="stats">
+<div class="stat">Homeowner leads<b>41</b></div><div class="stat">Quote visits booked<b>16</b></div>
+<div class="stat">Quotes sent<b>£612,000</b></div><div class="stat w">Quotes won<b>£210,000</b></div></div>
+<div class="board" id="board"></div><p class="swipe" style="padding:0 14px 12px">Swipe to see each stage →</p>
+<div class="week" id="week"></div>
+</div>
+<p class="sample">Sample account with made up names and numbers, to show how it looks. Your own will fill with your real homeowners.</p>
+<h3 style="margin-top:34px;font-size:24px">Example jobs that come in</h3>
+<p class="lead" style="font-size:17px">Every homeowner tells us the job, the budget and when they want to start, before you ever call them. So you know which ones are worth your time.</p>
+<div class="jobs" id="jobs"></div><p class="swipe">Swipe to see more jobs →</p>
+<p class="sample">Examples of the kind of jobs and answers you get. Not real customers.</p>
+</div></section>
+
+<section class="band" id="compare"><div class="in">
+<p class="kick">Why it's better</p>
+<h2>Better than MyBuilder, Checkatrade or waiting for referrals</h2>
+<p class="lead">Lead sites sell the same homeowner to 3 or more builders, so you race on price. Referrals are great, but you cannot turn them on when the diary is empty.</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>MyBuilder / Checkatrade</th><th>Referrals</th><th class="us">Expert Growth Marketing</th></tr></thead>
+<tbody id="cmp"></tbody></table></div><div class="cc" id="cmpc"></div>
+</div></section>
+
+<section class="band soft" id="start"><div class="in">
+<p class="kick">What it costs</p>
+<h2>£1,000 every month. Here is what it does for you.</h2>
+<p class="lead">£1,000 a month to us, paid at the start of each month, for at least 3 months. Plus your ad budget, which you pay straight to Facebook on your own card. Nothing else.</p>
+<div class="price">
+<div class="panel"><span class="note">Our fee, every month</span><b>£1,000</b><p class="note" style="margin:6px 0 0">Month 1, month 2, month 3: £1,000 each. Founding price, locked for 12 months.</p></div>
+<div class="panel"><span class="note">Ad budget, every month, to Facebook</span><b>£900+</b><p class="note" style="margin:6px 0 0">About £30 a day. Your ad account, your card. You see every pound.</p></div>
+<div class="panel"><span class="note">Total for the first 90 days</span><b>about £5,700</b><p class="note" style="margin:6px 0 0">£3,000 to us + about £2,700 of ads.</p></div>
+</div>
+<div class="cost">
+<div class="panel"><h3>What your £1,000 a month pays for</h3><ul class="ticks">
+<li>Video ads made for your business, and new ones tested</li><li>Ads run and watched every day, only in your areas</li><li>A text to every homeowner in under 1 minute, day and night</li><li>Visits booked in your diary, with reminder texts</li><li>Your pipeline app on phone and computer</li><li>A report every Monday: leads, visits, £ quoted</li></ul>
+<p class="note" style="margin-top:12px">That is about £33 a day. You do not need to hire anyone to answer enquiries or chase bookings.</p></div>
+<div class="panel"><h3>How the numbers work for you</h3>
+<div class="rows">
+<div class="row"><span>You spend in 90 days</span><b>£5,700</b></div>
+<div class="row"><span>Guaranteed: homeowners you quote</span><b>10 or more</b></div>
+<div class="row"><span>Most you pay per homeowner quoted</span><b>£570</b></div>
+<div class="row"><span>Each one is a job worth</span><b>£30k to £50k</b></div>
+<div class="row"><span>One £40,000 job at 20% profit</span><b style="color:var(--ok)">£8,000 profit</b></div>
+</div>
+<p class="payback"><b>One job pays for all 3 months</b> and leaves you about £2,300. Every job after that is extra.</p>
+<p class="note">20% profit is an example. Put in your own number: if a £40,000 job leaves you more than £5,700, one job covers everything.</p></div>
+</div>
+<h2 style="margin-top:44px">How we start this week</h2>
+<div class="steps four">
+<div class="step"><h3>Sign and pay</h3><p>Sign the short contract on your phone. Pay the first £1,000 by bank transfer. Then £1,000 on the same date each month.</p></div>
+<div class="step"><h3>15 minute setup</h3><p>Give us access to your Facebook page, add your card to the ad account, send 10 photos of your jobs.</p></div>
+<div class="step"><h3>We build it</h3><p>Ads, texts, pipeline and diary. You check the ads and say yes.</p></div>
+<div class="step"><h3>Live in about 3 days</h3><p>Ads go live. Day 1 of your 90 days starts. Homeowners start coming in.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in" style="max-width:860px">
+<p class="kick">Questions</p><h2>Straight answers</h2>
+<div id="faq"></div>
+</div></section>
+
+<footer class="band"><div class="in">
+<h2>Ready for homeowners in your diary in January?</h2>
+<p>Start now and your ads are live before Christmas, so the January diary fills while other builders are still on holiday.</p>
+<p class="big" style="margin-top:10px">Reply to Farid on WhatsApp or text: "Let's start".</p>
+<p class="foot">Farid Khil · Expert Growth Marketing · expertgrowthmarketing.co.uk · farid@expertgrowthmarketing.co.uk</p>
+</div></footer>
+
+<script>{
+const board=[["New lead","6 homeowners",[["Sarah Thompson","Loft conversion · new today"],["Imran Hussain","Full renovation · new today"],["Claire Bennett","House refurb · yesterday"]]],
+["Quote visit booked","5 homeowners",[["David O'Connor","Loft · Tue 6:30pm"],["Priya Sharma","Kitchen + rear extension · Wed 5pm"],["Mark Ellis","Garage conversion · Sat 10am"]]],
+["Quote sent","7 homeowners · £402,000",[["Gurpreet Sandhu","Full renovation","£58,000"],["Emma Walsh","Extension","£44,000"],["Tom Richards","Wrap extension","£72,000"]]],
+["Won","5 jobs · £210,000",[["James & Lucy Carter","Loft conversion","£60,000"],["Harjit Gill","Rear extension","£50,000"],["Anna Kowalski","Loft + ensuite","£45,000"]]]];
+document.getElementById('board').innerHTML=board.map((c,i)=>`<div class="col${i==3?' won':''}"><h4>${c[0]}<small>${c[1]}</small></h4>${c[2].map(x=>`<div class="c">${x[2]?`<span class="v">${x[2]}</span>`:''}${x[0]}<small>${x[1]}</small></div>`).join('')}</div>`).join('');
+const days=["Mon","Tue","Wed","Thu","Fri","Sat"],slots=[["10:00",["","","","","","M. Ellis · Garage"]],["12:00",["","","","","","N. Kaur · Loft"]],["17:00",["S. Thompson · Loft","A. Begum · Refurb","P. Sharma · Extension","C. Bennett · Refurb","I. Hussain · Renovation",""]],["18:30",["L. Morgan · Extension","D. O'Connor · Loft","K. Singh · Extension","J. Reid · Loft","B. Ahmed · Basement",""]]];
+document.getElementById('week').innerHTML='<div class="t"><b>Visits</b></div>'+days.map(d=>`<div class="h">${d}</div>`).join('')+slots.map(s=>`<div class="t">${s[0]}</div>`+s[1].map(e=>e?`<div class="e">${e}</div>`:'<div></div>').join('')).join('');
+const jobs=[["Loft conversion","£45,000","Dormer + ensuite · 3 bed semi","Start: in 2 months","Visit booked"],["Rear extension","£38,000","Kitchen diner, 4m deep","Start: spring","Visit booked"],["Full house renovation","£65,000","New kitchen, bathrooms, rewire, plaster","Start: next month","Quote sent"],["Garage conversion","£22,000","Into a home office + WC","Start: in 3 months","New lead"],["Wrap around extension","£72,000","Side + rear, open plan","Start: after planning","Quote sent"],["Basement conversion","£80,000","Family room + utility","Start: this year","Won"]];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><span class="amt">${j[1]}</span><b>${j[0]}</b><small>${j[2]}</small><small>Budget ${j[1]} · ${j[3]}</small><span class="tag${j[4]=='Won'?' g':''}">${j[4]}</span></div>`).join('');
+const Y='<span class="y">Yes</span>',N='<span class="n">No</span>';
+const cmp=[["Who gets the homeowner","You and 3 or more other builders","Only you","Only you"],["You can turn it on when the diary is empty",Y+", but you pay per lead",N+", you wait",Y+", more budget, more homeowners"],["Homeowner booked into your diary",N+", you chase them",N,Y+", texted in 1 min and booked"],["Racing on price","Often, they compare 3 quotes","Rarely","Less: they came to you from your own ad"],["Guarantee on results",N,N,Y+", £250k of quotes or we work free"],["You see every £ quoted and won",N,N,Y+", in your pipeline app"]];
+document.getElementById('cmpc').innerHTML=cmp.map(r=>`<div><b>${r[0]}</b><p><span>Lead sites</span><span>${r[1]}</span></p><p><span>Referrals</span><span>${r[2]}</span></p><p class="us"><span>With us</span><span>${r[3]}</span></p></div>`).join('');
+document.getElementById('cmp').innerHTML=cmp.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td class="us">${r[3]}</td></tr>`).join('');
+const faq=[["Are these leads shared with other builders?","No. The ads run in your name, on your Facebook page. Every homeowner who replies is yours only. Nobody else gets their details."],["What if I am busy on site?","The texts and booking happen automatically. You get the homeowner's details on your phone. You just ring each new homeowner within 2 hours, between 8am and 6pm. A 2 minute call from the van is enough."],["My English is not perfect. Is that a problem?","No. The texts to homeowners are written for you in clear English. On the visit you talk about the job, which you know better than anyone."],["Do I own everything?","Yes. The ad account is yours and your card pays Facebook directly. The homeowner list is yours to keep."],["Why £1,000 every month?","Because the work never stops: ads are watched and changed every day, and every homeowner is texted and booked day and night. And one £40,000 job can pay for all 3 months by itself."],["Do you promise I win jobs?","We promise the quotes: £250,000 from 10 or more homeowners in 90 days. Winning them depends on your price and your work. That is your skill."],["What happens after 90 days?","If you are happy, we keep going month by month at the same price. If not, you can stop. No long lock in after the first 3 months."]];
+document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+const fm=n=>'£'+n.toLocaleString('en-GB'),avg=document.getElementById('avg'),won=document.getElementById('won'),spend=5700;
+const upd=()=>{const a=+avg.value,w=+won.value,ten=a*10,g=Math.min(250000,ten);
+document.getElementById('avgv').textContent=fm(a);document.getElementById('wonv').textContent=w+(w==1?' job':' jobs');
+document.getElementById('r1').textContent=fm(ten)+' of quotes';document.getElementById('r2').textContent=fm(g)+' from 10+ homeowners';
+document.getElementById('r3').textContent=fm(spend);document.getElementById('r4').textContent=fm(a*w);
+document.getElementById('bar').style.width=Math.min(100,ten/250000*100)+'%';
+document.getElementById('barl').textContent=ten>=250000?'Ten average quotes go past the £250k line.':'Your guarantee is 10 times your average job: '+fm(g)+'.';
+const x=Math.floor(a*w/spend);document.getElementById('pay').innerHTML=`Win ${w} ${w==1?'job':'jobs'} and you get back <b>${x} times</b> what you spend.`};
+avg.addEventListener('input',upd);won.addEventListener('input',upd);upd();
+}</script>
+</body></html>
