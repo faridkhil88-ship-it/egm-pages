@@ -68,6 +68,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
 .jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
 .job{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.job b{font-size:17px}.job .amt{float:right;font-family:Archivo;font-weight:800;color:var(--blue);white-space:nowrap;margin-left:8px}.job small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
 .tag{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;background:#eaf1ff;color:var(--blue)}.tag.g{background:#dcf5ea;color:var(--ok)}
+.funnel{display:grid;gap:12px;margin-top:24px}.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}.fb{background:linear-gradient(90deg,var(--blue),#3b82f6);color:#fff;border-radius:10px;padding:14px 16px;min-width:fit-content;margin:0 auto}.fr:last-child .fb{background:linear-gradient(90deg,var(--ok),#22c08a)}.fr p{margin:0;color:var(--mute);font-size:15px}
+.panel.hl{border:2px solid var(--blue);background:#f6f9ff}ul.ticks.no li::before{background:#d14343;box-shadow:inset 0 0 0 5px #fbe0e0}
 .swipe{display:none;font-size:13px;color:var(--mute);margin:8px 0 0}
 .sample{font-size:13px;color:var(--mute);margin-top:10px}
 table{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -102,6 +104,7 @@ a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #22d
  .board,.jobs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;-webkit-overflow-scrolling:touch;padding-bottom:6px}
  .board>.col{flex:0 0 80%;scroll-snap-align:start}.jobs>.job{flex:0 0 82%;scroll-snap-align:start}
  .stats{padding:12px}.stat b{font-size:19px}.week{display:none}.swipe{display:block}
+ .fr{grid-template-columns:minmax(0,1fr);gap:6px}.fb{width:100%!important;margin:0}
  table{display:none}.cc{display:grid;gap:10px;margin-top:18px}
  .cc>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.cc b{display:block;margin-bottom:8px;color:var(--navy)}
  .cc p{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px;margin:0;padding:6px 0;border-top:1px solid var(--line);font-size:14.5px}.cc p span:first-child{color:var(--mute)}.cc p.us{background:#f1f6ff;margin:4px -8px 0;padding:8px;border-radius:8px;border:0;font-weight:600}
@@ -111,16 +114,16 @@ a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #22d
 </style></head><body>
 
 <nav class="nav"><b>Expert Growth <i>Marketing</i></b>
-<div class="links"><a href="#guarantee">The £250k</a><a href="#how">How it works</a><a href="#pipeline">Your pipeline</a><a href="#compare">Why it's better</a><a href="#start">Price</a></div></nav>
+<div class="links"><a href="#guarantee">The £250k</a><a href="#quality">Lead quality</a><a href="#pipeline">Your pipeline</a><a href="#compare">Compare</a><a href="#start">Start</a></div></nav>
 
 <header class="band dark"><div class="in hero">
 <div>
 <span class="pill">Prepared for Juodis · full renovations</span>
-<h1>Homeowners with real renovation jobs, booked into your diary.</h1>
-<p>We find homeowners in your area who want a renovation. We text them in under a minute. We book them in for a quote visit with you. You only turn up, quote and win the job.</p>
-<p class="big">£250,000 of quotes from 10 or more homeowners in 90 days. If we miss it, we keep working for free until we get there.</p>
-<a class="btn" href="#start">See how to start</a><a class="btn alt" href="#guarantee">How the £250k works</a>
-<div class="facts"><div><b>Only you</b>no shared leads</div><div><b>Under 1 min</b>first text to each homeowner</div><div><b>90 days</b>written guarantee</div></div>
+<h1>£250,000 of renovation quotes in 90 days. Guaranteed in writing.</h1>
+<p>Not a website. Not "promotion". Real homeowners in your area, with a real job and a real budget, booked into your diary for a quote visit. You turn up, you price it, you win the work.</p>
+<p class="big">At least 10 homeowners. At least £250,000 of quotes. If we miss it, we keep working for free until we get there.</p>
+<a class="btn" href="#guarantee">How the £250k works</a><a class="btn alt" href="#quality">Why our homeowners are better</a>
+<div class="facts"><div><b>£250k</b>of quotes, in writing</div><div><b>Only yours</b>never shared or sold</div><div><b>Filtered</b>budget and job checked first</div></div>
 </div>
 <div>
 <div class="phone" role="img" aria-label="Example text conversation: a homeowner asks about a loft and is booked for a quote visit">
@@ -134,6 +137,26 @@ a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #22d
 <p class="note" style="text-align:center">Example. This is what each homeowner gets, automatically.</p>
 </div>
 </div></header>
+<section class="band soft" id="air"><div class="in">
+<p class="kick">"Is this like paying for air?"</p>
+<h2>No. You pay for homeowners you can see, call and visit.</h2>
+<p class="lead">You have had offers for websites and "promoting yourself online". You pay, and you hope somebody calls. That is paying for air. This is the opposite.</p>
+<div class="two">
+<div class="panel"><h3>Websites and "promotion"</h3><ul class="ticks no">
+<li>You pay, then wait and hope</li><li>No names, no numbers, nothing you can check</li><li>Nobody answers the enquiries for you</li><li>No promise of anything</li></ul></div>
+<div class="panel hl"><h3>Expert Growth Marketing</h3><ul class="ticks">
+<li>Every homeowner arrives with name, phone, job, budget and start date</li><li>You see each one in your app the same minute</li><li>They are texted and booked into your diary for you</li><li>£250,000 of quotes in 90 days, written in your contract</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="quality"><div class="in">
+<p class="kick">Lead quality</p>
+<h2>Why our homeowners are better than anyone else's</h2>
+<p class="lead">Lead sites send you anyone who clicks, and sell the same person to 3 or more builders. We filter every homeowner 5 times before they reach your diary.</p>
+<div class="funnel" id="funnel"></div>
+<p class="note">Each step removes the time wasters. What is left: serious homeowners, booked in, only for you.</p>
+</div></section>
+
 
 <section class="band" id="guarantee"><div class="in">
 <p class="kick">The £250k, explained simply</p>
@@ -224,33 +247,22 @@ a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #22d
 <tbody id="cmp"></tbody></table></div><div class="cc" id="cmpc"></div>
 </div></section>
 
-<section class="band soft" id="start"><div class="in">
-<p class="kick">What it costs</p>
-<h2>£1,000 every month. Here is what it does for you.</h2>
-<p class="lead">£1,000 a month to us, paid at the start of each month, for at least 3 months. Plus your ad budget, which you pay straight to Facebook on your own card. Nothing else.</p>
-<div class="price">
-<div class="panel"><span class="note">Our fee, every month</span><b>£1,000</b><p class="note" style="margin:6px 0 0">Month 1, month 2, month 3: £1,000 each. Founding price, locked for 12 months.</p></div>
-<div class="panel"><span class="note">Ad budget, every month, to Facebook</span><b>£900+</b><p class="note" style="margin:6px 0 0">About £30 a day. Your ad account, your card. You see every pound.</p></div>
-<div class="panel"><span class="note">Total for the first 90 days</span><b>about £5,700</b><p class="note" style="margin:6px 0 0">£3,000 to us + about £2,700 of ads.</p></div>
+<section class="band soft" id="cost"><div class="in">
+<p class="kick">And the cost?</p>
+<h2>Less than the 5% you offered. And you keep the whole job.</h2>
+<div class="two" style="align-items:start">
+<div><p class="lead">You said you would pay 5 to 10% of a £50,000 contract. That is £2,500 to £5,000 for one job.</p>
+<p>With us it is £1,000 a month, plus your ad budget (about £30 a day) paid straight to Facebook on your own card. One month costs about 2% of one £50,000 job, and every homeowner, every quote and every job after that is 100% yours.</p></div>
+<div class="panel"><div class="rows">
+<div class="row"><span>5 to 10% of one £50k job</span><b>£2,500 to £5,000</b></div>
+<div class="row"><span>Our fee, per month</span><b>£1,000</b></div>
+<div class="row"><span>What you get for it</span><b>£250k of quotes, guaranteed</b></div>
+<div class="row"><span>Jobs needed to pay for 3 months</span><b style="color:var(--ok)">1</b></div>
+</div></div>
 </div>
-<div class="cost">
-<div class="panel"><h3>What your £1,000 a month pays for</h3><ul class="ticks">
-<li>Video ads made for your business, and new ones tested</li><li>Ads run and watched every day, only in your areas</li><li>A text to every homeowner in under 1 minute, day and night</li><li>Visits booked in your diary, with reminder texts</li><li>Your pipeline app on phone and computer</li><li>A report every Monday: leads, visits, £ quoted</li></ul>
-<p class="note" style="margin-top:12px">That is about £33 a day. You do not need to hire anyone to answer enquiries or chase bookings.</p></div>
-<div class="panel"><h3>How the numbers work for you</h3>
-<div class="rows">
-<div class="row"><span>You spend in 90 days</span><b>£5,700</b></div>
-<div class="row"><span>Guaranteed: homeowners you quote</span><b>10 or more</b></div>
-<div class="row"><span>Most you pay per homeowner quoted</span><b>£570</b></div>
-<div class="row"><span>Each one is a job worth</span><b>£30k to £50k</b></div>
-<div class="row"><span>One £40,000 job at 20% profit</span><b style="color:var(--ok)">£8,000 profit</b></div>
-</div>
-<p class="payback"><b>One job pays for all 3 months</b> and leaves you about £2,300. Every job after that is extra.</p>
-<p class="note">20% profit is an example. Put in your own number: if a £40,000 job leaves you more than £5,700, one job covers everything.</p></div>
-</div>
-<h2 style="margin-top:44px">How we start this week</h2>
+<h2 style="margin-top:44px" id="start">How we start this week</h2>
 <div class="steps four">
-<div class="step"><h3>Sign and pay</h3><p>Sign the short contract on your phone. Pay the first £1,000 by bank transfer. Then £1,000 on the same date each month.</p></div>
+<div class="step"><h3>Sign and pay</h3><p>Sign the contract on your phone, with the £250k guarantee written in it. Pay the first month by bank transfer.</p></div>
 <div class="step"><h3>15 minute setup</h3><p>Give us access to your Facebook page, add your card to the ad account, send 10 photos of your jobs.</p></div>
 <div class="step"><h3>We build it</h3><p>Ads, texts, pipeline and diary. You check the ads and say yes.</p></div>
 <div class="step"><h3>Live in about 3 days</h3><p>Ads go live. Day 1 of your 90 days starts. Homeowners start coming in.</p></div>
@@ -277,13 +289,15 @@ const board=[["New lead","6 homeowners",[["Sarah Thompson","Loft conversion · n
 document.getElementById('board').innerHTML=board.map((c,i)=>`<div class="col${i==3?' won':''}"><h4>${c[0]}<small>${c[1]}</small></h4>${c[2].map(x=>`<div class="c">${x[2]?`<span class="v">${x[2]}</span>`:''}${x[0]}<small>${x[1]}</small></div>`).join('')}</div>`).join('');
 const days=["Mon","Tue","Wed","Thu","Fri","Sat"],slots=[["10:00",["","","","","","M. Ellis · Garage"]],["12:00",["","","","","","N. Kaur · Loft"]],["17:00",["S. Thompson · Loft","A. Begum · Refurb","P. Sharma · Extension","C. Bennett · Refurb","I. Hussain · Renovation",""]],["18:30",["L. Morgan · Extension","D. O'Connor · Loft","K. Singh · Extension","J. Reid · Loft","B. Ahmed · Basement",""]]];
 document.getElementById('week').innerHTML='<div class="t"><b>Visits</b></div>'+days.map(d=>`<div class="h">${d}</div>`).join('')+slots.map(s=>`<div class="t">${s[0]}</div>`+s[1].map(e=>e?`<div class="e">${e}</div>`:'<div></div>').join('')).join('');
+const fun=[["Only in your towns","Ads shown only to homeowners in the areas you choose, and only for the jobs you do: renovations, extensions, lofts.",100],["They ask you for a price","They fill in a form: what job, what budget, when they want to start. Browsers and time wasters stop here.",84],["Budget checked","Jobs under your minimum are filtered out before they reach you. No £2,000 bathroom jobs.",68],["Booked in your diary","Texted in under 1 minute, while they are still keen. They pick a visit time. No booking, no wasted trip.",52],["Reminded, so they are home","Reminder texts before every visit. You arrive, they are there, you quote.",38]];
+document.getElementById('funnel').innerHTML=fun.map((f,i)=>`<div class="fr"><div class="fb" style="width:${f[2]}%"><b>${i+1}. ${f[0]}</b></div><p>${f[1]}</p></div>`).join('');
 const jobs=[["Loft conversion","£45,000","Dormer + ensuite · 3 bed semi","Start: in 2 months","Visit booked"],["Rear extension","£38,000","Kitchen diner, 4m deep","Start: spring","Visit booked"],["Full house renovation","£65,000","New kitchen, bathrooms, rewire, plaster","Start: next month","Quote sent"],["Garage conversion","£22,000","Into a home office + WC","Start: in 3 months","New lead"],["Wrap around extension","£72,000","Side + rear, open plan","Start: after planning","Quote sent"],["Basement conversion","£80,000","Family room + utility","Start: this year","Won"]];
 document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><span class="amt">${j[1]}</span><b>${j[0]}</b><small>${j[2]}</small><small>Budget ${j[1]} · ${j[3]}</small><span class="tag${j[4]=='Won'?' g':''}">${j[4]}</span></div>`).join('');
 const Y='<span class="y">Yes</span>',N='<span class="n">No</span>';
 const cmp=[["Who gets the homeowner","You and 3 or more other builders","Only you","Only you"],["You can turn it on when the diary is empty",Y+", but you pay per lead",N+", you wait",Y+", more budget, more homeowners"],["Homeowner booked into your diary",N+", you chase them",N,Y+", texted in 1 min and booked"],["Racing on price","Often, they compare 3 quotes","Rarely","Less: they came to you from your own ad"],["Guarantee on results",N,N,Y+", £250k of quotes or we work free"],["You see every £ quoted and won",N,N,Y+", in your pipeline app"]];
 document.getElementById('cmpc').innerHTML=cmp.map(r=>`<div><b>${r[0]}</b><p><span>Lead sites</span><span>${r[1]}</span></p><p><span>Referrals</span><span>${r[2]}</span></p><p class="us"><span>With us</span><span>${r[3]}</span></p></div>`).join('');
 document.getElementById('cmp').innerHTML=cmp.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td class="us">${r[3]}</td></tr>`).join('');
-const faq=[["Are these leads shared with other builders?","No. The ads run in your name, on your Facebook page. Every homeowner who replies is yours only. Nobody else gets their details."],["What if I am busy on site?","The texts and booking happen automatically. You get the homeowner's details on your phone. You just ring each new homeowner within 2 hours, between 8am and 6pm. A 2 minute call from the van is enough."],["My English is not perfect. Is that a problem?","No. The texts to homeowners are written for you in clear English. On the visit you talk about the job, which you know better than anyone."],["Do I own everything?","Yes. The ad account is yours and your card pays Facebook directly. The homeowner list is yours to keep."],["Why £1,000 every month?","Because the work never stops: ads are watched and changed every day, and every homeowner is texted and booked day and night. And one £40,000 job can pay for all 3 months by itself."],["Do you promise I win jobs?","We promise the quotes: £250,000 from 10 or more homeowners in 90 days. Winning them depends on your price and your work. That is your skill."],["What happens after 90 days?","If you are happy, we keep going month by month at the same price. If not, you can stop. No long lock in after the first 3 months."]];
+const faq=[["Is this like paying for air?","No. Every pound turns into homeowners you can see in your app: name, phone, job, budget and a booked visit. And the £250,000 of quotes is written into your contract. If we miss it, we work for free."],["Why not pay me per job, 5 to 10%?","Because then you pay us £2,500 to £5,000 for every job, forever. With us you pay a small monthly fee and keep 100% of every job you win. One job pays for 3 months."],["Are these leads shared with other builders?","No. The ads run in your name, on your Facebook page. Every homeowner who replies is yours only. Nobody else gets their details."],["What if I am busy on site?","The texts and booking happen automatically. You get the homeowner's details on your phone. You just ring each new homeowner within 2 hours, between 8am and 6pm. A 2 minute call from the van is enough."],["My English is not perfect. Is that a problem?","No. The texts to homeowners are written for you in clear English. On the visit you talk about the job, which you know better than anyone."],["Do I own everything?","Yes. The ad account is yours and your card pays Facebook directly. The homeowner list is yours to keep."],["Do you promise I win jobs?","We promise the quotes: £250,000 from 10 or more homeowners in 90 days. Winning them depends on your price and your work. That is your skill."],["What happens after 90 days?","If you are happy, we keep going month by month at the same price. If not, you can stop. No long lock in after the first 3 months."]];
 document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 const fm=n=>'£'+n.toLocaleString('en-GB'),avg=document.getElementById('avg'),won=document.getElementById('won'),spend=5700;
 const upd=()=>{const a=+avg.value,w=+won.value,ten=a*10,g=Math.min(250000,ten);
